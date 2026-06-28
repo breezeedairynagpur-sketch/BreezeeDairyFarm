@@ -1,0 +1,39 @@
+
+CREATE TABLE batch_labtestpdfs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    batch_number VARCHAR(50) NOT NULL,
+    title VARCHAR(255),
+
+    file_name TEXT NOT NULL,
+    file_path TEXT NOT NULL,
+viewers_number INTEGER DEFAULT 0,
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO users (username, email, password_hash, role)
+VALUES (
+    'thaha_breezee',
+    'thaha@example.com',
+    'thahha',
+    'admin'
+);
+
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+
+    password_hash TEXT NOT NULL,
+
+    role VARCHAR(20) DEFAULT 'user' CHECK (role IN ('user', 'admin')),
+
+    is_active BOOLEAN DEFAULT TRUE,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_login TIMESTAMP
+);

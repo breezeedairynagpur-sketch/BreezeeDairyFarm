@@ -1,0 +1,17 @@
+{
+  "name": "neon-db-app",
+  "version": "1.0.0",
+  "description": "Node.js app connected to Neon PostgreSQL",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "express-session": "^1.19.0",
+    "multer": "^2.2.0",
+    "pg": "^8.22.0"
+  }
+}
